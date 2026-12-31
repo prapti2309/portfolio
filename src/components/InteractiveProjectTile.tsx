@@ -10,20 +10,20 @@ export const InteractiveProjectTile: React.FC<InteractiveProjectTileProps> = ({ 
   const [expandedMobile, setExpandedMobile] = useState(false);
 
   return (
-    <article className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-white/10 bg-[#111114] transition-colors duration-300 hover:border-white/30 focus-within:border-white/35">
+    <article className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-white/[0.09] bg-[#0d101b] transition-all duration-300 hover:border-[#9ec0d9]/35 focus-within:border-[#9ec0d9]/40">
       {/* Visual Header */}
-      <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-white/10 bg-[#0b0b0e]">
+      <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-white/[0.08] bg-[#080a12]">
         {project.isTypographicCover ? (
-          <div className="flex h-full w-full flex-col justify-between p-6 sm:p-8 bg-[radial-gradient(circle_at_top_right,rgba(255,255,255,0.06),transparent_60%)]">
-            <div className="flex items-center justify-between text-xs uppercase tracking-[0.2em] text-zinc-400">
+          <div className="flex h-full w-full flex-col justify-between bg-[radial-gradient(circle_at_top_right,rgba(158,192,217,0.08),transparent_60%)] p-6 sm:p-8">
+            <div className="flex items-center justify-between font-mono-label text-[11px] uppercase tracking-[0.2em] text-zinc-400">
               <span>{project.number}</span>
               <span>Real-Time Platform</span>
             </div>
             <div>
-              <p className="font-display text-3xl sm:text-4xl font-semibold tracking-tight text-white transition-transform duration-500 group-hover:translate-x-1">
+              <p className="font-display text-3xl font-semibold tracking-tight text-white transition-transform duration-500 group-hover:translate-x-1 sm:text-4xl">
                 {project.title}
               </p>
-              <p className="mt-2 text-xs sm:text-sm text-zinc-400">
+              <p className="mt-2 text-xs text-zinc-400 sm:text-sm">
                 Synchronised video · Live chat · WebRTC rooms
               </p>
             </div>
@@ -40,7 +40,7 @@ export const InteractiveProjectTile: React.FC<InteractiveProjectTileProps> = ({ 
               loading="lazy"
               className="h-full w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105 group-focus-within:scale-105"
             />
-            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#111114] via-transparent to-transparent opacity-60 transition-opacity duration-300 group-hover:opacity-40" />
+            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0d101b] via-transparent to-transparent opacity-65 transition-opacity duration-300 group-hover:opacity-40" />
           </>
         )}
       </div>
@@ -49,16 +49,16 @@ export const InteractiveProjectTile: React.FC<InteractiveProjectTileProps> = ({ 
       <div className="flex flex-1 flex-col justify-between p-6 sm:p-8">
         <div>
           <div className="flex items-center justify-between gap-4">
-            <span className="text-xs font-medium uppercase tracking-[0.18em] text-zinc-400">
+            <span className="font-mono-label text-[11px] font-medium uppercase tracking-[0.18em] text-[#9ec0d9]/80">
               {project.number} · {project.category}
             </span>
           </div>
 
-          <h3 className="mt-3 font-display text-2xl sm:text-3xl font-semibold text-white">
+          <h3 className="mt-3 font-display text-2xl font-semibold text-white sm:text-3xl">
             {project.title}
           </h3>
 
-          <p className="mt-3 text-sm sm:text-base leading-relaxed text-zinc-300">
+          <p className="mt-3 text-sm leading-relaxed text-[#b2bacb] sm:text-base">
             {project.shortDescription}
           </p>
 
@@ -67,19 +67,19 @@ export const InteractiveProjectTile: React.FC<InteractiveProjectTileProps> = ({ 
             <button
               type="button"
               onClick={() => setExpandedMobile((prev) => !prev)}
-              className="text-xs font-medium uppercase tracking-wider text-zinc-400 underline underline-offset-4 hover:text-white sm:hidden"
+              className="font-mono-label text-[11px] font-medium uppercase tracking-wider text-[#9ec0d9] underline underline-offset-4 hover:text-white sm:hidden"
             >
               {expandedMobile ? 'Hide details' : 'Show implementation details'}
             </button>
 
             <ul
-              className={`mt-3 space-y-2 text-sm text-zinc-400 ${
+              className={`mt-3 space-y-2 text-sm text-[#9ca5b8] ${
                 expandedMobile ? 'block' : 'hidden sm:block'
               }`}
             >
               {project.highlights.map((item) => (
                 <li key={item} className="flex items-start gap-2.5">
-                  <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-zinc-500" />
+                  <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-[#9ec0d9]/60" />
                   <span>{item}</span>
                 </li>
               ))}
@@ -87,12 +87,12 @@ export const InteractiveProjectTile: React.FC<InteractiveProjectTileProps> = ({ 
           </div>
         </div>
 
-        <div className="mt-6 pt-5 border-t border-white/10">
+        <div className="mt-6 border-t border-white/[0.08] pt-5">
           <div className="flex flex-wrap gap-2">
             {project.technologies.map((tech) => (
               <span
                 key={tech}
-                className="rounded-full border border-white/10 bg-white/[0.03] px-2.5 py-1 text-xs text-zinc-300"
+                className="rounded-full border border-white/10 bg-white/[0.03] px-2.5 py-1 text-xs text-[#cfd8eb]"
               >
                 {tech}
               </span>
@@ -104,7 +104,7 @@ export const InteractiveProjectTile: React.FC<InteractiveProjectTileProps> = ({ 
               href={project.repoUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/5 px-4 py-2 text-sm font-medium text-white transition-all duration-200 hover:bg-white hover:text-black focus-visible:bg-white focus-visible:text-black"
+              className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/[0.04] px-4 py-2 font-mono-label text-[11px] uppercase tracking-[0.14em] text-white transition-all duration-200 hover:border-white hover:bg-[#f4f5f8] hover:text-[#06070c] focus-visible:bg-[#f4f5f8] focus-visible:text-[#06070c]"
             >
               <span>View Repository</span>
               <ArrowUpRight className="h-4 w-4" />

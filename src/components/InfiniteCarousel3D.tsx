@@ -141,7 +141,7 @@ export const InfiniteCarousel3D: React.FC<InfiniteCarousel3DProps> = ({ items })
           href={activeItem.href}
           target="_blank"
           rel="noopener noreferrer"
-          className="block overflow-hidden rounded-2xl border border-white/15 bg-[#111114]"
+          className="block overflow-hidden rounded-2xl border border-white/15 bg-[#0d101b]"
         >
           <img
             src={activeItem.src}
@@ -176,7 +176,7 @@ export const InfiniteCarousel3D: React.FC<InfiniteCarousel3DProps> = ({ items })
             rel="noopener noreferrer"
             draggable={false}
             aria-label={`${item.project}: ${item.caption}`}
-            className="group absolute flex h-[220px] w-[260px] sm:h-[280px] sm:w-[340px] items-center justify-center overflow-hidden rounded-2xl border border-white/15 bg-[#111114] shadow-[0_24px_60px_rgba(0,0,0,0.7)] transition-colors duration-300 hover:border-white/40"
+            className="group absolute flex h-[220px] w-[260px] sm:h-[280px] sm:w-[340px] items-center justify-center overflow-hidden rounded-2xl border border-white/15 bg-[#0d101b] shadow-[0_24px_60px_rgba(0,0,0,0.7)] transition-colors duration-300 hover:border-[#9ec0d9]/45"
             style={{ willChange: 'transform, opacity' }}
           >
             <img

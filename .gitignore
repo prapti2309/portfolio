@@ -1,5 +1,24 @@
+# Dependencies & build outputs
 node_modules/
 dist/
+tsconfig.tsbuildinfo
+
+# OS & editor files
 .DS_Store
+Thumbs.db
 *.local
+
+# Environment & secrets
+.env
+.env.*
+*.pem
+*.key
+
+# Private / raw source files (never commit)
+PRAPTI_GANDHI_RESUME.pdf
+WhatsApp Image *
+WhatsApp Video *
+public/images/profile/prapti-portrait-original.jpg
 *.mp4
+*.mov
+*.webm

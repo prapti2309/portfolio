@@ -1,0 +1,328 @@
+/* ============================================================================
+ * Scoped Cinema / Reference-Video Responsive Design & Animation Styles
+ * Strictly scoped inside `.cinema-scope` so ZERO rules leak into the protected
+ * Home (HeroSection / Navbar) or Contact (ContactSection) pages.
+ * ============================================================================ */
+
+.cinema-scope {
+  --cinema-void: #040308;
+  --cinema-obsidian: #070510;
+  --cinema-plum: #130824;
+  --cinema-violet: #7c3aed;
+  --cinema-lavender: #c4b5fd;
+  --cinema-lilac: #e9d5ff;
+  --cinema-magenta: #a855f7;
+  --cinema-border: rgba(196, 181, 253, 0.14);
+  --cinema-border-strong: rgba(196, 181, 253, 0.36);
+
+  /* Fluid spacing & typography tokens (320px -> 2560px) */
+  --cinema-section-py: clamp(4rem, 7vw, 8.5rem);
+  --cinema-gutter: clamp(1rem, 3.2vw, 2.5rem);
+  --cinema-max-w: min(100%, 90rem);
+  --cinema-h2: clamp(1.75rem, 3.8vw, 3.25rem);
+  --cinema-h3: clamp(1.25rem, 2.2vw, 1.75rem);
+  --cinema-num: clamp(2.75rem, 5.5vw, 4.75rem);
+
+  overflow-x: clip;
+}
+
+/* Prevent fixed Navbar from obscuring section headings on anchor jumps */
+.cinema-scope section[id] {
+  scroll-margin-top: 5.5rem;
+}
+
+.cinema-scope .cinema-section-pad {
+  padding-top: var(--cinema-section-py);
+  padding-bottom: var(--cinema-section-py);
+}
+
+.cinema-scope .cinema-container {
+  width: 100%;
+  max-width: var(--cinema-max-w);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: var(--cinema-gutter);
+  padding-right: var(--cinema-gutter);
+}
+
+.cinema-scope .cinema-heading {
+  font-size: var(--cinema-h2);
+  line-height: 1.06;
+  letter-spacing: -0.032em;
+}
+
+.cinema-scope .cinema-outline-num {
+  font-size: var(--cinema-num);
+  line-height: 0.95;
+  color: transparent;
+  -webkit-text-stroke: 1.1px rgba(196, 181, 253, 0.28);
+}
+
+/* Visible keyboard focus ring consistent with violet atmosphere */
+.cinema-scope :focus-visible {
+  outline: 2px solid #e9d5ff;
+  outline-offset: 3px;
+}
+
+/* Container query host for adaptive 3D project plates */
+.cinema-scope .cinema-plate-host {
+  container-type: inline-size;
+  container-name: project-plate;
+}
+
+@container project-plate (max-width: 360px) {
+  .cinema-scope .plate-hide-xs {
+    display: none;
+  }
+  .cinema-scope .plate-title {
+    font-size: 1.6rem !important;
+  }
+  .cinema-scope .plate-pad {
+    padding: 1rem !important;
+  }
+}
+
+/* Deep violet CRT scanline overlay (GPU-composited, pointer-events-none) */
+.cinema-scope .crt-scanlines {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0) 0px,
+    rgba(255, 255, 255, 0) 2px,
+    rgba(139, 92, 246, 0.045) 3px,
+    rgba(0, 0, 0, 0.22) 4px
+  );
+  background-size: 100% 4px;
+}
+
+/* Curved CRT inner vignette matching reference video edges */
+.cinema-scope .crt-vignette {
+  box-shadow:
+    inset 0 0 110px rgba(4, 2, 10, 0.92),
+    inset 0 0 38px rgba(124, 58, 237, 0.18);
+}
+
+/* Perspective digital wireframe floor/wall grid */
+.cinema-scope .cinema-wire-grid {
+  background-image:
+    linear-gradient(to right, rgba(167, 139, 250, 0.11) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(167, 139, 250, 0.11) 1px, transparent 1px);
+  background-size: clamp(38px, 4vw, 56px) clamp(38px, 4vw, 56px);
+}
+
+.cinema-scope .cinema-wire-grid-fine {
+  background-image:
+    linear-gradient(to right, rgba(196, 181, 253, 0.065) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(196, 181, 253, 0.065) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* Subtle horizontal chromatic glitch text effect on hover / fine pointer */
+.cinema-scope .cinema-glitch {
+  position: relative;
+}
+
+.cinema-scope .cinema-glitch::before,
+.cinema-scope .cinema-glitch::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .cinema-scope .cinema-glitch:hover::before,
+  .cinema-scope .cinema-glitch[data-glitch="active"]::before {
+    color: #e879f9;
+    transform: translate3d(-2px, 0, 0);
+    opacity: 0.65;
+    animation: cinemaGlitchSliceA 0.48s steps(2, end) forwards;
+  }
+
+  .cinema-scope .cinema-glitch:hover::after,
+  .cinema-scope .cinema-glitch[data-glitch="active"]::after {
+    color: #67e8f9;
+    transform: translate3d(2px, 0, 0);
+    opacity: 0.55;
+    animation: cinemaGlitchSliceB 0.48s steps(2, end) forwards;
+  }
+}
+
+@keyframes cinemaGlitchSliceA {
+  0% {
+    clip-path: inset(12% 0 72% 0);
+    transform: translate3d(-3px, 0, 0);
+  }
+  25% {
+    clip-path: inset(56% 0 22% 0);
+    transform: translate3d(3px, 0, 0);
+  }
+  50% {
+    clip-path: inset(28% 0 48% 0);
+    transform: translate3d(-2px, 0, 0);
+  }
+  75% {
+    clip-path: inset(70% 0 10% 0);
+    transform: translate3d(2px, 0, 0);
+  }
+  100% {
+    clip-path: inset(0 0 100% 0);
+    opacity: 0;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes cinemaGlitchSliceB {
+  0% {
+    clip-path: inset(64% 0 14% 0);
+    transform: translate3d(3px, 0, 0);
+  }
+  30% {
+    clip-path: inset(16% 0 66% 0);
+    transform: translate3d(-3px, 0, 0);
+  }
+  60% {
+    clip-path: inset(44% 0 36% 0);
+    transform: translate3d(2px, 0, 0);
+  }
+  100% {
+    clip-path: inset(100% 0 0 0);
+    opacity: 0;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* Scanline sweep beam inside digital CRT panels */
+@keyframes cinemaScanSweep {
+  0% {
+    transform: translate3d(0, -100%, 0);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.72;
+  }
+  85% {
+    opacity: 0.72;
+  }
+  100% {
+    transform: translate3d(0, 420%, 0);
+    opacity: 0;
+  }
+}
+
+.cinema-scope .cinema-scan-sweep {
+  animation: cinemaScanSweep 5.5s linear infinite;
+}
+
+/* Gallery horizontal distortion pulse when switching active 3D panel */
+@keyframes cinemaSwitchDistort {
+  0% {
+    transform: translate3d(0, 0, 0) skewX(0deg);
+    opacity: 0;
+  }
+  20% {
+    transform: translate3d(-5px, 0, 0) skewX(-1.2deg);
+    opacity: 0.45;
+  }
+  50% {
+    transform: translate3d(4px, 0, 0) skewX(0.9deg);
+    opacity: 0.3;
+  }
+  80% {
+    transform: translate3d(-2px, 0, 0) skewX(-0.3deg);
+    opacity: 0.14;
+  }
+  100% {
+    transform: translate3d(0, 0, 0) skewX(0deg);
+    opacity: 0;
+  }
+}
+
+.cinema-scope .cinema-switch-flash {
+  animation: cinemaSwitchDistort 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Subtle horizontal shimmer ripple across project stage */
+@keyframes cinemaShimmerDrift {
+  0% {
+    background-position: 0% 0%;
+  }
+  100% {
+    background-position: 0% 100%;
+  }
+}
+
+.cinema-scope .cinema-shimmer-band {
+  background-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(233, 213, 255, 0.06) 48%,
+    rgba(167, 139, 250, 0.12) 50%,
+    rgba(233, 213, 255, 0.04) 52%,
+    transparent 100%
+  );
+  background-size: 100% 240%;
+  animation: cinemaShimmerDrift 8s linear infinite;
+}
+
+/* Perspective grid pulse for technical skills matrix */
+@keyframes cinemaGridPulse {
+  0%, 100% {
+    opacity: 0.4;
+  }
+  50% {
+    opacity: 0.65;
+  }
+}
+
+.cinema-scope .cinema-grid-pulse {
+  animation: cinemaGridPulse 7s ease-in-out infinite;
+}
+
+/* Vaulted floor reflection gradient under 3D Spatial Gallery */
+.cinema-scope .gallery-vault-floor {
+  background:
+    radial-gradient(ellipse 65% 40% at 50% 0%, rgba(167, 139, 250, 0.18), transparent 72%),
+    linear-gradient(180deg, rgba(19, 8, 36, 0.85) 0%, rgba(4, 3, 8, 1) 70%);
+}
+
+/* Touch & small-screen performance tuning (keeps aesthetics, lowers GPU cost) */
+@media (max-width: 767px) {
+  .cinema-scope .cinema-shimmer-band,
+  .cinema-scope .cinema-grid-pulse {
+    animation: none;
+  }
+  .cinema-scope .crt-vignette {
+    box-shadow:
+      inset 0 0 60px rgba(4, 2, 10, 0.88),
+      inset 0 0 22px rgba(124, 58, 237, 0.14);
+  }
+}
+
+/* Ultrawide scaling (1920px+ / 2560px) */
+@media (min-width: 1920px) {
+  .cinema-scope {
+    --cinema-max-w: 96rem;
+    --cinema-gutter: 3.5rem;
+  }
+}
+
+/* Safe-area inset support for notched iOS/Android phones in landscape */
+@supports (padding: max(0px)) {
+  .cinema-scope .cinema-container {
+    padding-left: max(var(--cinema-gutter), env(safe-area-inset-left));
+    padding-right: max(var(--cinema-gutter), env(safe-area-inset-right));
+  }
+}
+
+/* Reduced motion preference: stop continuous loops & glitch jitter */
+@media (prefers-reduced-motion: reduce) {
+  .cinema-scope .cinema-scan-sweep,
+  .cinema-scope .cinema-shimmer-band,
+  .cinema-scope .cinema-grid-pulse,
+  .cinema-scope .cinema-switch-flash,
+  .cinema-scope .cinema-glitch::before,
+  .cinema-scope .cinema-glitch::after {
+    animation: none !important;
+  }
+}

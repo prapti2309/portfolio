@@ -34,18 +34,29 @@ export interface JourneyItem {
 export const PROFILE = {
   name: 'Prapti Gandhi',
   wordmark: 'PRAPTI GANDHI',
+  firstName: 'PRAPTI',
+  lastName: 'GANDHI',
+  editionLabel: 'PORTFOLIO / 2026',
+  identityLine: 'Developer · Designer · Technology Enthusiast',
   eyebrow: 'COMPUTER SCIENCE · AI/ML · SOFTWARE DEVELOPMENT',
-  headline: 'Building thoughtful technology, one idea at a time.',
+  headline: 'Building digital experiences that feel different.',
+  headlineLines: [
+    { text: 'Building digital', variant: 'solid' as const },
+    { text: 'experiences that', variant: 'solid' as const },
+    { text: 'feel different.', variant: 'outline' as const },
+  ],
   subheadline:
-    'Exploring the intersection of AI, software, and meaningful digital experiences.',
+    'I turn ideas into thoughtful digital experiences through engineering, design and experimentation.',
   about:
     "I'm Prapti Gandhi, currently in my third year of B.Tech in Computer Science and Engineering (AI & ML). I learn best by building systems end-to-end—figuring out how the pieces fit together rather than just studying them in isolation. Building PartyHub pushed me into real-time synchronisation, WebRTC signalling, and backend architecture, while Solace+ introduced me to privacy-conscious local storage, Kotlin and Jetpack Compose, and adaptive reflection with Google Gemini. Right now, I'm focused on deepening my work across machine learning, full-stack development, cloud computing, and data engineering.",
   location: 'Mumbai, India',
+  shortLocation: 'MUMBAI · IN',
   academicStatus: 'Third Year · Expected 2028',
   degree: 'B.Tech in Computer Science and Engineering (AI & ML)',
   cgpa: '7.29',
   institution: 'SVKM’s Shri Bhagubhai Mafatlal Polytechnic and College of Engineering',
-  avatarUrl: '/images/profile/github-avatar.jpg',
+  portraitUrl: '/images/profile/prapti-portrait.jpg',
+  avatarUrl: '/images/profile/prapti-portrait-about.jpg',
   contact: {
     email: 'praptigandhi12@gmail.com',
     github: 'https://github.com/prapti2309',

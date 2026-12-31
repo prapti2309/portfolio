@@ -1,109 +1,176 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { PROFILE } from '../data/portfolio';
+import { RESUME_ABOUT, RESUME_EDUCATION } from '../data/resume';
+import { useDeviceCapabilities } from '../hooks/useDeviceCapabilities';
+import { DigitalPortraitCanvas } from './DigitalPortraitCanvas';
+import { GlitchDecodeText } from './GlitchDecodeText';
 
-const EASE = [0.22, 1, 0.36, 1] as const;
-
-const NARRATIVE_THEMES = [
-  {
-    number: '01',
-    title: 'Learning by building',
-    body: 'I develop my understanding by taking ideas from a blank repository to a working system. Building end-to-end forces me to connect architecture, data flow, and interface craft rather than studying concepts in isolation.',
-  },
-  {
-    number: '02',
-    title: 'Exploring different engineering challenges',
-    body: 'PartyHub pushed me into real-time synchronisation, WebRTC signalling, and backend architecture with Node.js, PostgreSQL, and Redis. Solace+ led me into privacy-conscious local storage, Kotlin with Jetpack Compose, and adaptive reflection with Google Gemini.',
-  },
-  {
-    number: '03',
-    title: 'Where curiosity is leading',
-    body: 'Right now, I am focused on deepening my foundation across machine learning, full-stack web development, cloud computing, and data engineering—looking for problems where thoughtful software makes emerging technology practical.',
-  },
-];
+const CINEMA_EASE = [0.16, 1, 0.3, 1] as const;
 
 export const AboutSection: React.FC = () => {
+  const [entered, setEntered] = useState(false);
+  const { isMobile, isTablet, reducedMotion } = useDeviceCapabilities();
+
+  const use3D = !isMobile && !reducedMotion;
+
   return (
-    <section id="about" className="border-t border-white/10 py-20 sm:py-28">
-      <div className="mx-auto max-w-6xl px-5 sm:px-8">
-        {/* Asymmetric Editorial Header */}
-        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-start">
+    <section
+      id="about"
+      aria-label="About Prapti Gandhi"
+      className="cinema-section-pad relative overflow-x-clip overflow-y-hidden border-t border-[#a78bfa]/15 bg-[#040308]"
+    >
+      {/* Curved CRT Perspective Purple Wireframe Grid */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+        <div
+          className="cinema-wire-grid cinema-grid-pulse absolute -inset-x-[12%] -inset-y-[10%] opacity-50"
+          style={
+            use3D
+              ? {
+                  transform: `perspective(900px) rotateX(${isTablet ? 8 : 14}deg) scale(1.08)`,
+                }
+              : undefined
+          }
+        />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_55%_60%_at_50%_46%,rgba(124,58,237,0.22)_0%,rgba(22,10,44,0.68)_52%,#040308_88%)]" />
+        <div className="crt-vignette absolute inset-0" />
+        <div className="crt-scanlines absolute inset-0 opacity-40" />
+      </div>
+
+      <div className="cinema-container relative z-10">
+        {/* Section Index Header */}
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          onViewportEnter={() => setEntered(true)}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.6, ease: CINEMA_EASE }}
+          className="mb-10 flex flex-wrap items-end justify-between gap-3 border-b border-[#a78bfa]/18 pb-6 lg:mb-12"
+        >
+          <div className="flex flex-wrap items-baseline gap-3 sm:gap-4">
+            <span className="cinema-outline-num font-display font-bold">
+              01
+            </span>
+            <span className="font-mono-label text-[10px] sm:text-[11px] uppercase tracking-[0.24em] text-[#c4b5fd]">
+              <GlitchDecodeText text="Digital Identity // About" trigger={entered} />
+            </span>
+          </div>
+          <span className="hidden font-mono-label text-[10px] uppercase tracking-[0.22em] text-[#a78bfa]/75 sm:inline-block">
+            {RESUME_ABOUT.location}
+          </span>
+        </motion.div>
+
+        {/* Responsive Composition: Mobile stacks nicely (Portrait -> Identity -> Spec), Desktop 3-col CRT */}
+        <div className="grid grid-cols-1 items-center gap-8 md:grid-cols-12 md:gap-8 lg:gap-10">
+          {/* LEFT: Identity Name & AI/ML Title */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
+            initial={{ opacity: 0, x: use3D ? -20 : 0, y: use3D ? 0 : 16 }}
+            whileInView={{ opacity: 1, x: 0, y: 0 }}
             viewport={{ once: true, amount: 0.15 }}
-            transition={{ duration: 0.55, ease: EASE }}
-            className="lg:col-span-7"
+            transition={{ duration: 0.65, ease: CINEMA_EASE }}
+            className="order-1 flex flex-col items-start md:col-span-6 lg:col-span-4"
           >
-            <p className="text-xs font-medium uppercase tracking-[0.24em] text-zinc-400">
-              About
+            <p className="font-mono-label text-[10px] uppercase tracking-[0.24em] text-[#c4b5fd]/80">
+              // IDENTITY_NODE
             </p>
-            <h2 className="mt-4 font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white">
-              PRAPTI GANDHI
+            <h2
+              data-text={RESUME_ABOUT.name}
+              className="cinema-glitch cinema-heading mt-3 font-display font-bold text-white"
+            >
+              <GlitchDecodeText text={RESUME_ABOUT.name} trigger={entered} scrambleOnHover />
             </h2>
-            <p className="mt-4 font-display text-xl sm:text-2xl font-medium leading-snug text-zinc-200">
-              Building with curiosity. Thinking beyond the interface.
-            </p>
-            <p className="mt-5 max-w-xl text-base leading-relaxed text-zinc-400">
-              I&apos;m a third-year B.Tech Computer Science and Engineering (AI &amp; ML) student
-              who enjoys building systems end-to-end and exploring how software, AI, and thoughtful
-              engineering connect.
+            <p className="mt-3 font-mono-label text-[11px] sm:text-xs uppercase tracking-[0.22em] text-[#c084fc]">
+              // {RESUME_ABOUT.discipline}
             </p>
 
-            {/* Compact Academic Snapshot */}
-            <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-white/10 pt-5 text-xs text-zinc-400">
-              <span>{PROFILE.degree}</span>
-              <span className="text-zinc-600">·</span>
-              <span>{PROFILE.academicStatus}</span>
-              <span className="text-zinc-600">·</span>
-              <span>CGPA {PROFILE.cgpa}</span>
-              <span className="text-zinc-600">·</span>
-              <span>{PROFILE.location}</span>
+            <p className="mt-5 max-w-prose text-sm leading-[1.78] text-[#d4d4e8]">
+              {RESUME_ABOUT.summary}
+            </p>
+
+            <div className="mt-6 w-full space-y-1.5 border-t border-[#a78bfa]/20 pt-5 font-mono-label text-[10px] uppercase tracking-[0.16em] text-[#c4b5fd]/85">
+              <p>{RESUME_EDUCATION.degree}</p>
+              <p className="text-zinc-400">
+                {RESUME_EDUCATION.year} · CGPA {RESUME_EDUCATION.cgpa} · Class of{' '}
+                {RESUME_EDUCATION.expectedGraduation}
+              </p>
             </div>
           </motion.div>
 
-          {/* Integrated Portrait */}
+          {/* CENTER: Real Portrait Rendered via Adaptive Halftone CRT Pixel Decode */}
           <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
+            initial={{ opacity: 0, scale: reducedMotion ? 1 : 0.95, y: 16 }}
+            whileInView={{ opacity: 1, scale: 1, y: 0 }}
             viewport={{ once: true, amount: 0.15 }}
-            transition={{ duration: 0.6, delay: 0.1, ease: EASE }}
-            className="lg:col-span-5 lg:flex lg:justify-end"
+            transition={{ duration: 0.75, delay: 0.06, ease: CINEMA_EASE }}
+            className="order-2 md:col-span-6 lg:col-span-4"
           >
-            <div className="group relative w-full max-w-[320px] overflow-hidden border border-white/15 bg-[#111114]">
-              <img
-                src={PROFILE.avatarUrl}
-                alt="Portrait of Prapti Gandhi"
-                loading="lazy"
-                className="aspect-[4/5] w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+            <DigitalPortraitCanvas
+              src={PROFILE.avatarUrl}
+              alt="Digital identity portrait of Prapti Gandhi"
+            />
+          </motion.div>
+
+          {/* RIGHT: Editorial Digital Spec Box */}
+          <motion.div
+            initial={{ opacity: 0, x: use3D && !isTablet ? 20 : 0, y: 16 }}
+            whileInView={{ opacity: 1, x: 0, y: 0 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.65, delay: 0.1, ease: CINEMA_EASE }}
+            className="order-3 flex flex-col md:col-span-12 lg:col-span-4"
+          >
+            <div className="relative overflow-hidden rounded-[4px] border border-[#a78bfa]/28 bg-[#0b0616]/85 p-5 sm:p-6 backdrop-blur-sm">
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#c4b5fd]/60 to-transparent"
               />
-              <div className="border-t border-white/10 px-4 py-3 flex items-center justify-between text-[11px] uppercase tracking-[0.18em] text-zinc-400">
-                <span>{PROFILE.name}</span>
-                <span>{PROFILE.location}</span>
+              <p className="font-mono-label text-[10px] uppercase tracking-[0.22em] text-[#c4b5fd]/80">
+                PROFILE.SPEC // 2026
+              </p>
+              <p className="mt-3.5 font-mono-label text-[11px] sm:text-xs uppercase leading-[1.85] tracking-[0.09em] text-[#e9d5ff]">
+                {RESUME_ABOUT.status}.
+              </p>
+              <p className="mt-3.5 max-w-prose text-sm leading-[1.7] text-[#b4b0c9]">
+                {RESUME_ABOUT.identityNote}
+              </p>
+              <div className="mt-5 grid grid-cols-2 gap-3 border-t border-[#a78bfa]/18 pt-4 font-mono-label text-[10px] uppercase tracking-[0.15em]">
+                <div>
+                  <span className="block text-zinc-500">Institution</span>
+                  <span className="mt-1 block text-[#e9d5ff]">SVKM&apos;s SBMCE</span>
+                </div>
+                <div>
+                  <span className="block text-zinc-500">Location</span>
+                  <span className="mt-1 block text-[#e9d5ff]">Mumbai, India</span>
+                </div>
               </div>
             </div>
           </motion.div>
         </div>
 
-        {/* 3-Part Personal Engineering Story */}
-        <div className="mt-16 grid grid-cols-1 gap-8 border-t border-white/10 pt-12 md:grid-cols-3">
-          {NARRATIVE_THEMES.map((theme, idx) => (
+        {/* 3-Part Identity Pillars */}
+        <div
+          className="mt-14 grid grid-cols-1 gap-5 border-t border-[#a78bfa]/16 pt-10 sm:gap-6 md:grid-cols-3 lg:mt-16 lg:pt-12"
+          style={use3D ? { perspective: '1100px' } : undefined}
+        >
+          {RESUME_ABOUT.pillars.map((pillar, idx) => (
             <motion.div
-              key={theme.number}
-              initial={{ opacity: 0, y: 18 }}
-              whileInView={{ opacity: 1, y: 0 }}
+              key={pillar.code}
+              initial={{ opacity: 0, y: 20, rotateX: use3D ? 8 : 0 }}
+              whileInView={{ opacity: 1, y: 0, rotateX: 0 }}
               viewport={{ once: true, amount: 0.15 }}
-              transition={{ duration: 0.5, delay: idx * 0.08, ease: EASE }}
-              className="flex flex-col"
+              transition={{ duration: 0.6, delay: idx * 0.06, ease: CINEMA_EASE }}
+              className="group relative rounded-[4px] border border-[#a78bfa]/16 bg-[#0a0614]/80 p-5 sm:p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[#c4b5fd]/45 hover:bg-[#110a22]/90"
             >
-              <span className="text-xs font-medium tracking-[0.2em] text-zinc-500">
-                {theme.number}
-              </span>
-              <h3 className="mt-3 font-display text-lg font-medium text-white">
-                {theme.title}
+              <div className="flex items-center gap-3">
+                <span className="font-mono-label text-[11px] font-medium tracking-[0.22em] text-[#c084fc]">
+                  {pillar.code}
+                </span>
+                <span className="h-px flex-1 bg-[#a78bfa]/18 transition-colors group-hover:bg-[#c4b5fd]/45" />
+              </div>
+              <h3 className="mt-4 font-display text-lg font-semibold text-white">
+                {pillar.title}
               </h3>
-              <p className="mt-3 text-sm leading-relaxed text-zinc-400">
-                {theme.body}
+              <p className="mt-2.5 text-sm leading-[1.7] text-[#a7a3bc]">
+                {pillar.body}
               </p>
             </motion.div>
           ))}

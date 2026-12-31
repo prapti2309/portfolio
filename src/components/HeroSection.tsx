@@ -47,11 +47,14 @@ export const HeroSection: React.FC = () => {
     target: sectionRef,
     offset: ['start start', 'end start'],
   });
-  const scrollTextY = useTransform(scrollYProgress, [0, 1], [0, -42]);
-  const scrollPortraitY = useTransform(scrollYProgress, [0, 1], [0, 48]);
-  const scrollWordmarkX = useTransform(scrollYProgress, [0, 1], [0, -90]);
-  const scrollLaptopRotateX = useTransform(scrollYProgress, [0, 0.55], [14, 0]);
-  const scrollLaptopScale = useTransform(scrollYProgress, [0, 0.55], [0.94, 1]);
+  const scrollTextY = useTransform(scrollYProgress, [0, 1], [0, -48]);
+  const scrollTextOpacity = useTransform(scrollYProgress, [0, 0.88], [1, 0.55]);
+  const scrollPortraitY = useTransform(scrollYProgress, [0, 1], [0, 54]);
+  const scrollPortraitScale = useTransform(scrollYProgress, [0, 1], [1, 1.04]);
+  const scrollWordmarkX = useTransform(scrollYProgress, [0, 1], [0, -110]);
+  const scrollWordmarkScale = useTransform(scrollYProgress, [0, 1], [1, 1.08]);
+  const scrollLaptopRotateX = useTransform(scrollYProgress, [0, 0.55], [16, 0]);
+  const scrollLaptopScale = useTransform(scrollYProgress, [0, 0.55], [0.92, 1]);
 
   const handlePointerMove = (e: React.PointerEvent<HTMLElement>) => {
     if (!enableParallax || e.pointerType === 'touch') return;
@@ -112,10 +115,10 @@ export const HeroSection: React.FC = () => {
         transition={{ duration: 1.2, delay: 0.18, ease: CINEMA_EASE }}
         style={
           enableParallax
-            ? { x: bgWordX, y: bgWordY }
+            ? { x: bgWordX, y: bgWordY, scale: scrollWordmarkScale }
             : reducedMotion
             ? undefined
-            : { x: scrollWordmarkX }
+            : { x: scrollWordmarkX, scale: scrollWordmarkScale }
         }
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 top-[14%] z-[1] hidden select-none justify-center overflow-hidden sm:flex lg:top-[10%]"
@@ -166,7 +169,11 @@ export const HeroSection: React.FC = () => {
         <div className="grid grid-cols-1 items-center gap-10 md:grid-cols-12 md:gap-8">
           {/* LEFT: Editorial Name, Headline, Descriptor & Magnetic CTAs */}
           <motion.div
-            style={reducedMotion || isMobile ? undefined : { y: scrollTextY }}
+            style={
+              reducedMotion || isMobile
+                ? undefined
+                : { y: scrollTextY, opacity: scrollTextOpacity }
+            }
             className="order-1 flex flex-col md:col-span-7"
           >
             {/* Identity Eyebrow */}
@@ -265,7 +272,11 @@ export const HeroSection: React.FC = () => {
 
           {/* RIGHT: Authentic Editorial Portrait + Hanging Developer ID Card */}
           <motion.div
-            style={reducedMotion || isMobile ? undefined : { y: scrollPortraitY }}
+            style={
+              reducedMotion || isMobile
+                ? undefined
+                : { y: scrollPortraitY, scale: scrollPortraitScale }
+            }
             className="order-2 flex justify-center md:col-span-5 md:justify-end"
           >
             <motion.figure

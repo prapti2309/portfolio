@@ -1,5 +1,5 @@
-import React from 'react';
-import { motion } from 'framer-motion';
+import React, { useRef } from 'react';
+import { motion, useScroll, useTransform } from 'framer-motion';
 import { ArrowUpRight, Award, GraduationCap, Terminal } from 'lucide-react';
 import {
   RESUME_CERTIFICATIONS,
@@ -12,24 +12,79 @@ import { GlitchDecodeText } from './GlitchDecodeText';
 
 const CINEMA_EASE = [0.16, 1, 0.3, 1] as const;
 
+/**
+ * Recreates Reference Video Sequence 4 (00:11.5–00:15.5):
+ * Oversized numbered stages (01–04) gliding horizontally with a scroll-linked
+ * glowing SVG progress wave line & travelling light orb (reverses cleanly on scroll up).
+ */
 export const JourneySection: React.FC = () => {
+  const trackRef = useRef<HTMLDivElement | null>(null);
   const { isMobile, reducedMotion } = useDeviceCapabilities();
-  const use3D = !isMobile && !reducedMotion;
+
+  const { scrollYProgress } = useScroll({
+    target: trackRef,
+    offset: ['start 85%', 'end 30%'],
+  });
+
+  // Scroll-linked horizontal rail glide & SVG progress wave stroke
+  const railX = useTransform(scrollYProgress, [0, 1], ['6%', '-6%']);
+  const pathLength = useTransform(scrollYProgress, [0, 1], [0.08, 1]);
+  const orbX = useTransform(scrollYProgress, [0, 1], ['4%', '96%']);
+
+  const STAGES = [
+    {
+      num: '01',
+      tag: 'Education',
+      icon: GraduationCap,
+      title: RESUME_EDUCATION.degree,
+      subtitle: RESUME_EDUCATION.institution,
+      meta: `${RESUME_EDUCATION.year} · CGPA ${RESUME_EDUCATION.cgpa} · Class of ${RESUME_EDUCATION.expectedGraduation}`,
+      bullets: [RESUME_EDUCATION.location],
+    },
+    {
+      num: '02',
+      tag: `Experience · ${RESUME_EXPERIENCE.mode}`,
+      icon: Terminal,
+      title: RESUME_EXPERIENCE.title,
+      subtitle: RESUME_EXPERIENCE.location,
+      meta: 'Self-Directed Engineering & Hackathons',
+      bullets: RESUME_EXPERIENCE.highlights,
+    },
+    {
+      num: '03',
+      tag: `${RESUME_CERTIFICATIONS[0].issuer} · ${RESUME_CERTIFICATIONS[0].platform}`,
+      icon: Award,
+      title: RESUME_CERTIFICATIONS[0].title,
+      subtitle: 'Verified Coursera Credential',
+      meta: RESUME_CERTIFICATIONS[0].code,
+      href: RESUME_CERTIFICATIONS[0].verifyUrl,
+    },
+    {
+      num: '04',
+      tag: `${RESUME_CERTIFICATIONS[1].issuer} · ${RESUME_CERTIFICATIONS[1].platform}`,
+      icon: Award,
+      title: RESUME_CERTIFICATIONS[1].title,
+      subtitle: 'Verified Coursera Credential',
+      meta: RESUME_CERTIFICATIONS[1].code,
+      href: RESUME_CERTIFICATIONS[1].verifyUrl,
+    },
+  ];
 
   return (
     <section
       id="journey"
-      aria-label="Experience, Education and Certifications"
+      ref={trackRef}
+      aria-label="Experience, Education and Certifications Timeline"
       className="cinema-section-pad relative overflow-x-clip overflow-y-hidden border-t border-[#a78bfa]/15 bg-[linear-gradient(180deg,#05030b_0%,#080512_58%,#06070c_100%)]"
     >
       <div
         aria-hidden="true"
         className="pointer-events-none absolute top-1/3 right-[-8%] h-[420px] w-[420px] rounded-full bg-[radial-gradient(circle,rgba(124,58,237,0.16),transparent_70%)] blur-3xl"
       />
-      <div aria-hidden="true" className="crt-scanlines pointer-events-none absolute inset-0 opacity-25" />
+      <div aria-hidden="true" className="crt-scanlines pointer-events-none absolute inset-0 opacity-24" />
 
       <div className="cinema-container relative z-10">
-        {/* 04 · EXPERIENCE & EDUCATION */}
+        {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -38,162 +93,116 @@ export const JourneySection: React.FC = () => {
           className="border-b border-[#a78bfa]/18 pb-7"
         >
           <div className="flex flex-wrap items-baseline gap-3 sm:gap-4">
-            <span className="cinema-outline-num font-display font-bold">
-              04
-            </span>
-            <span className="font-mono-label text-[10px] sm:text-[11px] uppercase tracking-[0.24em] text-[#c4b5fd]">
-              <GlitchDecodeText text="Experience & Education" />
+            <span className="cinema-outline-num font-display font-bold">04</span>
+            <span className="font-mono-label text-[10px] uppercase tracking-[0.24em] text-[#c4b5fd] sm:text-[11px]">
+              <GlitchDecodeText text="Journey // Scroll Timeline" />
             </span>
           </div>
           <h2 className="cinema-heading mt-3 font-display font-semibold text-white sm:mt-4">
-            Background &amp; building journey.
+            Education, experience &amp; credentials.
           </h2>
         </motion.div>
 
-        <div
-          className="mt-10 grid grid-cols-1 gap-6 sm:mt-12 sm:gap-8 lg:grid-cols-2"
-          style={use3D ? { perspective: '1200px' } : undefined}
-        >
-          {/* EDUCATION */}
-          <motion.article
-            initial={{ opacity: 0, y: 20, rotateX: use3D ? 8 : 0 }}
-            whileInView={{ opacity: 1, y: 0, rotateX: 0 }}
-            viewport={{ once: true, amount: 0.12 }}
-            transition={{ duration: 0.65, ease: CINEMA_EASE }}
-            className="group relative flex flex-col justify-between overflow-hidden rounded-[6px] border border-[#a78bfa]/22 bg-[#0b0616]/90 p-5 sm:p-8 transition-colors hover:border-[#c4b5fd]/50"
-          >
-            <div>
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="inline-flex items-center gap-2 font-mono-label text-[10px] uppercase tracking-[0.2em] text-[#c084fc]">
-                  <GraduationCap className="h-4 w-4 shrink-0" />
-                  Education
-                </span>
-                <span className="font-mono-label text-[10px] uppercase tracking-[0.16em] text-zinc-400">
-                  Expected {RESUME_EDUCATION.expectedGraduation}
-                </span>
-              </div>
-
-              <h3 className="mt-5 font-display text-xl font-semibold leading-snug text-white sm:text-2xl">
-                {RESUME_EDUCATION.degree}
-              </h3>
-              <p className="mt-2.5 text-sm leading-relaxed text-[#c4b5fd]/90">
-                {RESUME_EDUCATION.institution}
-              </p>
-              <p className="mt-1 text-xs text-zinc-400">{RESUME_EDUCATION.location}</p>
-            </div>
-
-            <div className="mt-7 grid grid-cols-2 gap-4 border-t border-[#a78bfa]/16 pt-5 font-mono-label">
-              <div>
-                <span className="block text-[9px] uppercase tracking-[0.18em] text-zinc-500">
-                  Academic Year
-                </span>
-                <span className="mt-1 block text-sm text-white">{RESUME_EDUCATION.year}</span>
-              </div>
-              <div>
-                <span className="block text-[9px] uppercase tracking-[0.18em] text-zinc-500">
-                  CGPA
-                </span>
-                <span className="mt-1 block text-sm text-[#e9d5ff]">{RESUME_EDUCATION.cgpa}</span>
-              </div>
-            </div>
-          </motion.article>
-
-          {/* EXPERIENCE */}
-          <motion.article
-            initial={{ opacity: 0, y: 20, rotateX: use3D ? 8 : 0 }}
-            whileInView={{ opacity: 1, y: 0, rotateX: 0 }}
-            viewport={{ once: true, amount: 0.12 }}
-            transition={{ duration: 0.65, delay: 0.06, ease: CINEMA_EASE }}
-            className="group relative flex flex-col justify-between overflow-hidden rounded-[6px] border border-[#a78bfa]/22 bg-[#0b0616]/90 p-5 sm:p-8 transition-colors hover:border-[#c4b5fd]/50"
-          >
-            <div>
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="inline-flex items-center gap-2 font-mono-label text-[10px] uppercase tracking-[0.2em] text-[#c084fc]">
-                  <Terminal className="h-4 w-4 shrink-0" />
-                  Experience
-                </span>
-                <span className="rounded-full border border-[#a78bfa]/30 bg-[#7c3aed]/18 px-2.5 py-0.5 font-mono-label text-[9px] uppercase tracking-[0.16em] text-[#e9d5ff]">
-                  {RESUME_EXPERIENCE.mode}
-                </span>
-              </div>
-
-              <h3 className="mt-5 font-display text-xl font-semibold leading-snug text-white sm:text-2xl">
-                {RESUME_EXPERIENCE.title}
-              </h3>
-              <p className="mt-1 text-xs text-zinc-400">{RESUME_EXPERIENCE.location}</p>
-
-              <ul className="mt-5 space-y-2.5 text-sm leading-relaxed text-[#d4d4e8]">
-                {RESUME_EXPERIENCE.highlights.map((item) => (
-                  <li key={item} className="flex items-start gap-2.5">
-                    <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#a78bfa]" />
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </motion.article>
-        </div>
-
-        {/* 05 · CERTIFICATIONS */}
+        {/* Scroll-Linked Horizontal Numbered Timeline (01 -> 04) */}
         <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.6, ease: CINEMA_EASE }}
-          className="mt-20 border-b border-[#a78bfa]/18 pb-7 sm:mt-24"
+          style={isMobile || reducedMotion ? undefined : { x: railX }}
+          className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2 lg:mt-16"
         >
-          <div className="flex flex-wrap items-baseline gap-3 sm:gap-4">
-            <span className="cinema-outline-num font-display font-bold">
-              05
-            </span>
-            <span className="font-mono-label text-[10px] sm:text-[11px] uppercase tracking-[0.24em] text-[#c4b5fd]">
-              <GlitchDecodeText text="Certifications // Verified" />
-            </span>
-          </div>
-          <h2 className="cinema-heading mt-3 font-display font-semibold text-white sm:mt-4">
-            Verified credentials.
-          </h2>
+          {STAGES.map((stage, idx) => {
+            const Icon = stage.icon;
+            return (
+              <motion.article
+                key={stage.num}
+                initial={{ opacity: 0, y: 22 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{ duration: 0.65, delay: idx * 0.06, ease: CINEMA_EASE }}
+                className="group relative flex flex-col justify-between overflow-hidden rounded-[6px] border border-[#a78bfa]/22 bg-[#0b0616]/90 p-6 transition-all duration-300 hover:border-[#c4b5fd]/55 hover:shadow-[0_0_44px_rgba(124,58,237,0.18)] sm:p-8"
+              >
+                <div>
+                  <div className="flex items-start justify-between gap-4">
+                    <span className="font-display text-5xl font-bold leading-none tracking-[-0.04em] text-white sm:text-6xl">
+                      {stage.num}
+                    </span>
+                    <span className="inline-flex items-center gap-1.5 rounded-full border border-[#a78bfa]/28 bg-[#7c3aed]/16 px-2.5 py-1 font-mono-label text-[9px] uppercase tracking-[0.16em] text-[#e9d5ff]">
+                      <Icon className="h-3.5 w-3.5 shrink-0 text-[#c084fc]" />
+                      <span>{stage.tag}</span>
+                    </span>
+                  </div>
+
+                  <h3 className="mt-5 font-display text-xl font-semibold leading-snug text-white sm:text-2xl">
+                    {stage.title}
+                  </h3>
+                  <p className="mt-1.5 text-sm text-[#c4b5fd]/85">{stage.subtitle}</p>
+                  <p className="mt-2 font-mono-label text-[10px] uppercase tracking-[0.16em] text-zinc-400">
+                    {stage.meta}
+                  </p>
+
+                  {stage.bullets && (
+                    <ul className="mt-4 space-y-2 text-sm leading-relaxed text-[#d4d4e8]">
+                      {stage.bullets.map((b) => (
+                        <li key={b} className="flex items-start gap-2.5">
+                          <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#a78bfa]" />
+                          <span>{b}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
+
+                {stage.href && (
+                  <a
+                    href={stage.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-6 inline-flex min-h-[44px] w-full items-center justify-between border-t border-[#a78bfa]/18 pt-3 font-mono-label text-[10px] uppercase tracking-[0.18em] text-[#c4b5fd] transition-colors hover:text-white"
+                  >
+                    <span>Verify on Coursera</span>
+                    <ArrowUpRight className="h-4 w-4 text-[#e9d5ff] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                  </a>
+                )}
+              </motion.article>
+            );
+          })}
         </motion.div>
 
+        {/* Continuous Scroll-Linked Glowing SVG Wave Path & Moving Orb (reference 00:12–00:15) */}
         <div
-          className="mt-8 grid grid-cols-1 gap-5 sm:mt-10 sm:gap-6 md:grid-cols-2"
-          style={use3D ? { perspective: '1200px' } : undefined}
+          aria-hidden="true"
+          className="relative mt-10 h-14 w-full overflow-hidden"
         >
-          {RESUME_CERTIFICATIONS.map((cert, idx) => (
-            <motion.a
-              key={cert.id}
-              href={cert.verifyUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              initial={{ opacity: 0, y: 18, rotateX: use3D ? 7 : 0 }}
-              whileInView={{ opacity: 1, y: 0, rotateX: 0 }}
-              viewport={{ once: true, amount: 0.12 }}
-              transition={{ duration: 0.55, delay: idx * 0.06, ease: CINEMA_EASE }}
-              className="group relative flex min-h-[180px] flex-col justify-between overflow-hidden rounded-[6px] border border-[#a78bfa]/24 bg-[linear-gradient(155deg,rgba(25,11,48,0.8),rgba(8,5,16,0.95))] p-5 sm:p-7 transition-all duration-300 hover:-translate-y-1 hover:border-[#e9d5ff]/55 hover:shadow-[0_0_50px_rgba(124,58,237,0.22)] active:scale-[0.99]"
-            >
-              <div>
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="inline-flex items-center gap-2 font-mono-label text-[10px] uppercase tracking-[0.2em] text-[#c4b5fd]">
-                    <Award className="h-4 w-4 shrink-0 text-[#c084fc]" />
-                    {cert.issuer} · {cert.platform}
-                  </span>
-                  <span className="font-mono-label text-[10px] tracking-[0.16em] text-[#a78bfa]/70">
-                    {cert.code}
-                  </span>
-                </div>
-                <h3 className="mt-4 font-display text-lg font-semibold leading-snug text-white transition-colors group-hover:text-[#f3e8ff] sm:text-2xl">
-                  {cert.title}
-                </h3>
-              </div>
-
-              <div className="mt-6 flex min-h-[44px] items-center justify-between border-t border-[#a78bfa]/16 pt-3">
-                <span className="font-mono-label text-[10px] uppercase tracking-[0.18em] text-[#c4b5fd]">
-                  Verify on Coursera
-                </span>
-                <ArrowUpRight className="h-4 w-4 shrink-0 text-[#e9d5ff] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-              </div>
-            </motion.a>
-          ))}
+          <svg
+            viewBox="0 0 1200 60"
+            preserveAspectRatio="none"
+            className="h-full w-full"
+          >
+            <path
+              d="M0,36 C220,10 380,54 600,30 C820,6 980,50 1200,26"
+              fill="none"
+              stroke="rgba(167,139,250,0.18)"
+              strokeWidth="1.5"
+            />
+            <motion.path
+              d="M0,36 C220,10 380,54 600,30 C820,6 980,50 1200,26"
+              fill="none"
+              stroke="url(#journeyWaveGrad)"
+              strokeWidth="2.5"
+              style={reducedMotion ? { pathLength: 1 } : { pathLength }}
+            />
+            <defs>
+              <linearGradient id="journeyWaveGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stopColor="#7c3aed" />
+                <stop offset="60%" stopColor="#c4b5fd" />
+                <stop offset="100%" stopColor="#ffffff" />
+              </linearGradient>
+            </defs>
+          </svg>
+          {!reducedMotion && (
+            <motion.span
+              style={{ left: orbX }}
+              className="absolute top-1/2 h-3 w-3 -translate-x-1/2 -translate-y-1/2 rounded-full bg-white shadow-[0_0_16px_4px_rgba(196,181,253,0.9)]"
+            />
+          )}
         </div>
 
         {/* Languages Rail */}
@@ -202,7 +211,7 @@ export const JourneySection: React.FC = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.5, ease: CINEMA_EASE }}
-          className="mt-10 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-[#a78bfa]/15 pt-6 font-mono-label text-[10px] uppercase tracking-[0.18em] sm:mt-12"
+          className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-[#a78bfa]/15 pt-6 font-mono-label text-[10px] uppercase tracking-[0.18em]"
         >
           <span className="text-[#c4b5fd]/85">Languages //</span>
           {RESUME_LANGUAGES.map((lang) => (

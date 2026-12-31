@@ -42,13 +42,16 @@ export const HeroSection: React.FC = () => {
   const glowX = useTransform(smoothX, [-1, 1], [-30, 30]);
   const glowY = useTransform(smoothY, [-1, 1], [-18, 18]);
 
-  // Smooth scroll-triggered depth transition into About
+  // Smooth scroll-triggered camera depth transition into About (reverses naturally)
   const { scrollYProgress } = useScroll({
     target: sectionRef,
     offset: ['start start', 'end start'],
   });
-  const scrollTextY = useTransform(scrollYProgress, [0, 1], [0, -34]);
-  const scrollPortraitY = useTransform(scrollYProgress, [0, 1], [0, 42]);
+  const scrollTextY = useTransform(scrollYProgress, [0, 1], [0, -42]);
+  const scrollPortraitY = useTransform(scrollYProgress, [0, 1], [0, 48]);
+  const scrollWordmarkX = useTransform(scrollYProgress, [0, 1], [0, -90]);
+  const scrollLaptopRotateX = useTransform(scrollYProgress, [0, 0.55], [14, 0]);
+  const scrollLaptopScale = useTransform(scrollYProgress, [0, 0.55], [0.94, 1]);
 
   const handlePointerMove = (e: React.PointerEvent<HTMLElement>) => {
     if (!enableParallax || e.pointerType === 'touch') return;
@@ -102,12 +105,18 @@ export const HeroSection: React.FC = () => {
         <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[#040308] via-[#040308]/80 to-transparent" />
       </motion.div>
 
-      {/* LAYER 2: Giant Faint Background Wordmark (reference 00:00.0 & 00:06.5) */}
+      {/* LAYER 2: Giant Faint Background Wordmark (scroll-linked horizontal drift) */}
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 1.2, delay: 0.18, ease: CINEMA_EASE }}
-        style={enableParallax ? { x: bgWordX, y: bgWordY } : undefined}
+        style={
+          enableParallax
+            ? { x: bgWordX, y: bgWordY }
+            : reducedMotion
+            ? undefined
+            : { x: scrollWordmarkX }
+        }
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 top-[14%] z-[1] hidden select-none justify-center overflow-hidden sm:flex lg:top-[10%]"
       >
@@ -405,8 +414,11 @@ export const HeroSection: React.FC = () => {
           </div>
         </div>
 
-        {/* ROW 2: Perspective Laptop & Live Portfolio Preview Showcase (reference 00:02.0–00:04.0) */}
-        <div className="mt-14 border-t border-white/[0.08] pt-10 lg:mt-16 lg:pt-12">
+        {/* ROW 2: Scroll-Linked 3D Perspective Laptop Stage (reference 00:02.0–00:04.0) */}
+        <div
+          className="mt-14 border-t border-white/[0.08] pt-10 lg:mt-16 lg:pt-12"
+          style={isMobile || reducedMotion ? undefined : { perspective: '1600px' }}
+        >
           <div className="mb-6 flex flex-wrap items-center justify-between gap-2">
             <span className="font-mono-label text-[10px] uppercase tracking-[0.24em] text-[#c4b5fd]/85">
               Interactive Preview · Featured Builds
@@ -415,7 +427,20 @@ export const HeroSection: React.FC = () => {
               Real Project Interfaces
             </span>
           </div>
-          <HeroLaptopShowcase />
+          <motion.div
+            style={
+              isMobile || reducedMotion
+                ? undefined
+                : {
+                    rotateX: scrollLaptopRotateX,
+                    scale: scrollLaptopScale,
+                    transformOrigin: 'center bottom',
+                    transformStyle: 'preserve-3d',
+                  }
+            }
+          >
+            <HeroLaptopShowcase />
+          </motion.div>
         </div>
       </div>
 

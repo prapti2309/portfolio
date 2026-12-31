@@ -104,6 +104,7 @@ export const HeroLaptopDive: React.FC = () => {
   const stageRef = useRef<HTMLElement | null>(null);
   const lockRef = useRef(false);
   const touchStartY = useRef<number | null>(null);
+  const touchStartX = useRef<number | null>(null);
 
   const [state, setState] = useState<DiveState>('HERO');
   const [projectIdx, setProjectIdx] = useState(0);
@@ -196,19 +197,29 @@ export const HeroLaptopDive: React.FC = () => {
     }
   };
 
-  // Touch swipe up/down
+  // Touch swipe up/down (dive/return) + left/right (switch project on mobile/tablet)
   const handleTouchStart = (e: React.TouchEvent<HTMLElement>) => {
     touchStartY.current = e.touches[0]?.clientY ?? null;
+    touchStartX.current = e.touches[0]?.clientX ?? null;
   };
 
   const handleTouchEnd = (e: React.TouchEvent<HTMLElement>) => {
-    if (touchStartY.current === null || lockRef.current) return;
+    if (touchStartY.current === null || touchStartX.current === null || lockRef.current) return;
     const endY = e.changedTouches[0]?.clientY ?? touchStartY.current;
+    const endX = e.changedTouches[0]?.clientX ?? touchStartX.current;
     const dy = touchStartY.current - endY;
+    const dx = touchStartX.current - endX;
     touchStartY.current = null;
-    if (dy > 60 && state === 'HERO' && window.scrollY < 40) {
+    touchStartX.current = null;
+
+    if (Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 48 && state === 'PORTFOLIO') {
+      switchProject(dx > 0 ? 1 : -1);
+      return;
+    }
+
+    if (dy > 55 && state === 'HERO' && window.scrollY < 40) {
       enterPortfolio();
-    } else if (dy < -60 && state === 'PORTFOLIO') {
+    } else if (dy < -55 && state === 'PORTFOLIO') {
       returnToHero();
     }
   };
@@ -377,25 +388,29 @@ export const HeroLaptopDive: React.FC = () => {
                 />
               </motion.div>
 
-              {/* Hanging Developer Identity Card — drops from above, swings like a pendulum */}
+              {/* Hanging Developer Identity Card — visible on Mobile, Tablet & Desktop */}
               <motion.div
                 initial={
                   reducedMotion
                     ? { opacity: 1, y: 0, rotate: 2 }
-                    : { opacity: 0, y: -120, rotate: -14 }
+                    : { opacity: 0, y: isMobile ? -72 : -120, rotate: isMobile ? -9 : -14 }
                 }
                 animate={
                   isDivingIn
-                    ? { opacity: 0, y: -140, rotate: -16 }
-                    : { opacity: 1, y: 0, rotate: [ -12, 7, -3, 2 ] }
+                    ? { opacity: 0, y: isMobile ? -90 : -140, rotate: -14 }
+                    : {
+                        opacity: 1,
+                        y: 0,
+                        rotate: isMobile ? [-8, 5, -2, 1.5] : [-12, 7, -3, 2],
+                      }
                 }
                 transition={{
-                  duration: isDivingIn ? 0.5 : 1.35,
-                  delay: isDivingIn ? 0 : 0.62,
+                  duration: isDivingIn ? 0.45 : isMobile ? 1.05 : 1.35,
+                  delay: isDivingIn ? 0 : 0.56,
                   ease: EASE,
                 }}
-                style={{ transformOrigin: 'top center' }}
-                className="hero-dev-card-float absolute -bottom-5 -left-4 z-20 hidden w-[144px] rounded-lg border border-[#e9d5ff]/40 bg-[#f4f3f8] p-2.5 text-[#0b0d19] shadow-[0_22px_50px_rgba(0,0,0,0.72)] lg:block"
+                style={{ transformOrigin: 'top center', willChange: 'transform, opacity' }}
+                className="hero-dev-card-float absolute -bottom-4 -left-2 z-20 w-[124px] rounded-lg border border-[#e9d5ff]/40 bg-[#f4f3f8] p-2 text-[#0b0d19] shadow-[0_20px_44px_rgba(0,0,0,0.72)] sm:-left-4 sm:w-[136px] sm:p-2.5 lg:-bottom-5 lg:w-[144px]"
               >
                 <div className="mb-1.5 flex items-center justify-between border-b border-[#0b0d19]/12 pb-1">
                   <span className="font-mono-label text-[7px] font-semibold uppercase tracking-[0.18em] text-[#3f4f94]">
@@ -458,17 +473,17 @@ export const HeroLaptopDive: React.FC = () => {
                   pointerEvents: 'auto',
                 }
               : {
-                  scale: isMobile ? 0.3 : 0.34,
-                  x: isMobile ? '28%' : '36%',
-                  y: isMobile ? '44%' : '38%',
-                  rotateY: isMobile ? -8 : -20,
-                  rotateX: isMobile ? 6 : 16,
-                  opacity: isTablet ? 0.28 : 0.36,
+                  scale: isMobile ? 0.38 : isTablet ? 0.36 : 0.34,
+                  x: isMobile ? '22%' : isTablet ? '30%' : '36%',
+                  y: isMobile ? '40%' : isTablet ? '38%' : '38%',
+                  rotateY: isMobile ? -12 : isTablet ? -16 : -20,
+                  rotateX: isMobile ? 10 : isTablet ? 13 : 16,
+                  opacity: isMobile ? 0.32 : isTablet ? 0.34 : 0.36,
                   pointerEvents: 'none',
                 }
           }
-          transition={{ duration: reducedMotion ? 0.1 : 0.92, ease: EASE }}
-          style={{ transformStyle: 'preserve-3d' }}
+          transition={{ duration: reducedMotion ? 0.1 : isMobile ? 0.78 : 0.92, ease: EASE }}
+          style={{ transformStyle: 'preserve-3d', willChange: 'transform, opacity' }}
           className="absolute inset-0 z-20 flex flex-col items-center justify-center px-4 py-12 sm:px-8"
         >
           {/* Laptop Top Bar Controls (visible in Portfolio state) */}

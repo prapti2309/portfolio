@@ -16,9 +16,16 @@ export const Navbar: React.FC = () => {
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 36);
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMobileOpen(false);
+    };
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
+    window.addEventListener('keydown', onKey);
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('keydown', onKey);
+    };
   }, []);
 
   return (
@@ -32,13 +39,13 @@ export const Navbar: React.FC = () => {
           : 'border-b border-transparent bg-transparent'
       }`}
     >
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 sm:px-8 lg:px-10">
+      <div className="mx-auto flex w-full max-w-[96rem] items-center justify-between gap-3 px-4 py-3.5 sm:px-8 lg:px-10 2xl:px-14">
         <a
           href="#top"
-          className="group flex items-center gap-2.5 font-display text-sm font-semibold tracking-[0.2em] text-white transition-opacity hover:opacity-85"
+          className="group flex min-w-0 items-center gap-2 font-display text-xs font-semibold tracking-[0.14em] text-white transition-opacity hover:opacity-85 sm:gap-2.5 sm:text-sm sm:tracking-[0.2em]"
         >
-          <span className="h-1.5 w-1.5 rounded-full bg-[#9ec0d9] transition-transform duration-300 group-hover:scale-125" />
-          <span>{PROFILE.wordmark}</span>
+          <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#9ec0d9] transition-transform duration-300 group-hover:scale-125" />
+          <span className="truncate">{PROFILE.wordmark}</span>
         </a>
 
         {/* Desktop Nav */}
@@ -64,16 +71,16 @@ export const Navbar: React.FC = () => {
           </a>
         </nav>
 
-        {/* Mobile Menu Button */}
+        {/* Mobile Menu Button (44×44px accessible touch target) */}
         <button
           type="button"
           onClick={() => setMobileOpen((prev) => !prev)}
           aria-expanded={mobileOpen}
           aria-controls="mobile-menu"
           aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
-          className="inline-flex items-center justify-center rounded-full border border-white/15 bg-[#0b0e18]/80 p-2 text-zinc-200 backdrop-blur-md transition-colors hover:border-white/30 hover:text-white md:hidden"
+          className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-white/15 bg-[#0b0e18]/80 text-zinc-200 backdrop-blur-md transition-colors hover:border-white/30 hover:text-white md:hidden"
         >
-          {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+          {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
         </button>
       </div>
 
@@ -95,7 +102,7 @@ export const Navbar: React.FC = () => {
                   <a
                     href={link.href}
                     onClick={() => setMobileOpen(false)}
-                    className="flex items-center gap-3 py-2.5 text-base font-medium text-zinc-200 transition-colors hover:text-white"
+                    className="flex min-h-[44px] items-center gap-3 py-2.5 text-base font-medium text-zinc-200 transition-colors hover:text-white"
                   >
                     <span className="font-mono-label text-[11px] text-[#9ec0d9]/80">
                       {link.num}

@@ -1,0 +1,189 @@
+/* ============================================================================
+ * Scoped Hero Cinema Styles
+ * Strictly scoped inside `.hero-cinema-scope` so ZERO rules leak into the
+ * protected Contact page or any other section.
+ * ============================================================================ */
+
+.hero-cinema-scope {
+  --hero-void: #05060d;
+  --hero-navy: #0a0f22;
+  --hero-indigo: #3f4f94;
+  --hero-violet: #7c5cd6;
+  --hero-ice: #b7c8eb;
+}
+
+/* Soft volumetric diagonal studio beam (reference video 00:03.0–00:03.5) */
+@keyframes heroBeamFloat {
+  0%, 100% {
+    transform: rotate(16deg) translate3d(0, 0, 0) scale(1);
+    opacity: 0.72;
+  }
+  50% {
+    transform: rotate(18deg) translate3d(-16px, 12px, 0) scale(1.04);
+    opacity: 0.9;
+  }
+}
+
+.hero-cinema-scope .hero-volumetric-beam {
+  animation: heroBeamFloat 12s ease-in-out infinite;
+}
+
+/* Subtle architectural vertical lines */
+.hero-cinema-scope .hero-hairline-grid {
+  background-image: linear-gradient(
+    to right,
+    rgba(183, 200, 235, 0.04) 1px,
+    transparent 1px
+  );
+  background-size: 25% 100%;
+}
+
+/* Outlined display typography for hero second headline line */
+.hero-cinema-scope .hero-outline-line {
+  color: transparent;
+  -webkit-text-stroke: 1.2px rgba(232, 238, 255, 0.56);
+  transition: color 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+    -webkit-text-stroke-color 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (min-width: 640px) {
+  .hero-cinema-scope .hero-outline-line {
+    -webkit-text-stroke: 1.5px rgba(232, 238, 255, 0.58);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .hero-cinema-scope .hero-outline-line:hover {
+    color: #f4f5f8;
+    -webkit-text-stroke-color: rgba(244, 245, 248, 0.9);
+  }
+}
+
+/* Faint giant background wordmark (reference video 00:00.0 & 00:06.5) */
+.hero-cinema-scope .hero-bg-wordmark {
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(183, 200, 235, 0.13);
+  text-shadow: 0 0 60px rgba(124, 92, 214, 0.08);
+}
+
+/* Ultra-subtle film grain overlay */
+.hero-cinema-scope .hero-film-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 180px 180px;
+}
+
+/* Gentle floating drift on the hanging Developer ID Card */
+@keyframes heroCardFloat {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(2.5deg);
+  }
+  50% {
+    transform: translate3d(0, -7px, 0) rotate(1.5deg);
+  }
+}
+
+.hero-cinema-scope .hero-dev-card-float {
+  animation: heroCardFloat 6.5s ease-in-out infinite;
+}
+
+/* Subtle diagonal reflection sheen gliding across the laptop display */
+@keyframes heroScreenSheen {
+  0% {
+    transform: translate3d(-130%, 0, 0) skewX(-18deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.45;
+  }
+  55% {
+    opacity: 0.18;
+  }
+  100% {
+    transform: translate3d(220%, 0, 0) skewX(-18deg);
+    opacity: 0;
+  }
+}
+
+.hero-cinema-scope .hero-screen-sheen {
+  animation: heroScreenSheen 7.5s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+/* Animated vertical scroll cue bar */
+@keyframes heroScrollDrop {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  30% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+}
+
+.hero-cinema-scope .hero-scroll-drop {
+  animation: heroScrollDrop 2.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+/* Vertical rotated left margin rail label */
+.hero-cinema-scope .hero-vertical-label {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+}
+
+/* Realistic brushed-aluminum laptop base styling */
+.hero-cinema-scope .hero-laptop-base {
+  background: linear-gradient(
+    90deg,
+    #2b3042 0%,
+    #525b78 14%,
+    #7882a1 45%,
+    #8892b2 50%,
+    #6b7492 60%,
+    #3d445d 88%,
+    #242838 100%
+  );
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.78),
+    0 4px 16px rgba(124, 92, 214, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+/* Fluid safe-area support for notched iOS/Android phones in landscape */
+@supports (padding: max(0px)) {
+  .hero-cinema-scope .hero-container {
+    padding-left: max(clamp(1rem, 3.2vw, 2.5rem), env(safe-area-inset-left));
+    padding-right: max(clamp(1rem, 3.2vw, 2.5rem), env(safe-area-inset-right));
+  }
+}
+
+@media (min-width: 1920px) {
+  .hero-cinema-scope .hero-container {
+    max-width: 96rem;
+    padding-left: 3.5rem;
+    padding-right: 3.5rem;
+  }
+}
+
+@media (max-width: 767px) {
+  .hero-cinema-scope .hero-volumetric-beam,
+  .hero-cinema-scope .hero-dev-card-float,
+  .hero-cinema-scope .hero-screen-sheen {
+    animation: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-cinema-scope .hero-volumetric-beam,
+  .hero-cinema-scope .hero-dev-card-float,
+  .hero-cinema-scope .hero-screen-sheen,
+  .hero-cinema-scope .hero-scroll-drop {
+    animation: none !important;
+  }
+}

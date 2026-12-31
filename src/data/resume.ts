@@ -1,16 +1,27 @@
+export interface ProjectScreenshot {
+  src: string;
+  alt: string;
+  label: string;
+  caption?: string;
+  width: number;
+  height: number;
+}
+
 export interface ResumeProject {
   id: string;
   number: string;
   title: string;
   shortTitle: string;
+  category: string;
   subtitle: string;
+  browserDomain?: string;
   status?: 'Under Development' | 'Live Demo';
   liveUrl?: string;
   description: string;
   highlights: string[];
   technologies: string[];
-  visualType: 'nova-architecture' | 'phishlens-matrix' | 'solace-screens' | 'advocate-plate';
-  screenshots?: { src: string; alt: string; label: string }[];
+  visualType: 'nova-architecture' | 'phishlens-browser' | 'solace-screens' | 'advocate-browser';
+  screenshots?: ProjectScreenshot[];
   accentHue: string;
 }
 
@@ -65,6 +76,7 @@ export const RESUME_PROJECTS: ResumeProject[] = [
     number: '01',
     title: 'NOVA',
     shortTitle: 'NOVA',
+    category: 'Conversational AI / LLM Systems',
     subtitle: 'Conversational AI and Model Experimentation Platform',
     status: 'Under Development',
     description:
@@ -83,11 +95,13 @@ export const RESUME_PROJECTS: ResumeProject[] = [
     number: '02',
     title: 'PhishLens',
     shortTitle: 'PHISHLENS',
+    category: 'AI / Machine Learning / Cybersecurity',
     subtitle: 'Explainable AI-Powered Threat Detection',
+    browserDomain: 'phishlens-staging.pages.dev',
     status: 'Live Demo',
     liveUrl: 'https://phishlens-staging.pages.dev/',
     description:
-      'An AI-based threat detection project built to identify suspicious and spam messages with interpretable machine-learning classification results.',
+      'An explainable AI-powered threat detection application designed to identify suspicious and spam messages using text processing and machine-learning classification.',
     highlights: [
       'Identifies suspicious and spam messages using NLP text processing.',
       'Applies TF-IDF feature extraction with Logistic Regression classification.',
@@ -102,15 +116,43 @@ export const RESUME_PROJECTS: ResumeProject[] = [
       'Streamlit',
       'SQLite',
     ],
-    visualType: 'phishlens-matrix',
-    accentHue: '#c084fc',
+    visualType: 'phishlens-browser',
+    screenshots: [
+      {
+        src: '/images/projects/phishlens/phishlens-analysis.png',
+        alt: 'PhishLens Analysis Centre interface showing suspicious message input',
+        label: 'Analysis Centre',
+        caption: 'Primary threat-analysis workspace for inspecting messages, .eml files, and QR payloads.',
+        width: 1911,
+        height: 1013,
+      },
+      {
+        src: '/images/projects/phishlens/phishlens-login.png',
+        alt: 'PhishLens authentication and demo mode sign-in screen',
+        label: 'Authentication',
+        caption: 'Sign-in screen featuring Demo Mode access and model version indicator.',
+        width: 1872,
+        height: 1008,
+      },
+      {
+        src: '/images/projects/phishlens/phishlens-settings.png',
+        alt: 'PhishLens settings dashboard for theme and preferences',
+        label: 'Settings Dashboard',
+        caption: 'Appearance controls, profile details, and default analysis preferences.',
+        width: 1898,
+        height: 973,
+      },
+    ],
+    accentHue: '#8b5cf6',
   },
   {
     id: 'solace-plus',
     number: '03',
     title: 'Solace+',
     shortTitle: 'SOLACE+',
+    category: 'Web Development / UI/UX',
     subtitle: 'Mood Tracker and Wellness Companion',
+    browserDomain: 'solace-android-rho.vercel.app',
     status: 'Live Demo',
     liveUrl: 'https://solace-android-rho.vercel.app/',
     description:
@@ -126,17 +168,26 @@ export const RESUME_PROJECTS: ResumeProject[] = [
       {
         src: '/images/projects/solace-plus/solace-home.png',
         alt: 'Solace+ Home Dashboard screen',
-        label: 'Home',
+        label: 'Home Dashboard',
+        caption: 'Daily reflection sanctuary with mood check-in prompt and gentle rhythm.',
+        width: 430,
+        height: 1550,
       },
       {
         src: '/images/projects/solace-plus/solace-mood-checkin.png',
         alt: 'Solace+ Mood Check-In screen',
-        label: 'Check-In',
+        label: 'Mood Check-In',
+        caption: 'Emotion selection, intensity slider, and private journal space.',
+        width: 430,
+        height: 1530,
       },
       {
         src: '/images/projects/solace-plus/solace-companion.png',
         alt: 'Solace+ AI Companion screen',
-        label: 'Companion',
+        label: 'AI Companion',
+        caption: 'Supportive conversational reflection interface.',
+        width: 445,
+        height: 1550,
       },
     ],
     accentHue: '#e9d5ff',
@@ -146,19 +197,47 @@ export const RESUME_PROJECTS: ResumeProject[] = [
     number: '04',
     title: 'Advocate Portfolio Template',
     shortTitle: 'ADVOCATE',
+    category: 'Web Development / UI/UX',
     subtitle: 'Responsive Portfolio Template for Legal Practitioners',
+    browserDomain: 'temp-lawyer1.vercel.app',
     status: 'Live Demo',
     liveUrl: 'https://temp-lawyer1.vercel.app/',
     description:
-      'A responsive portfolio website template crafted for legal practitioners, presenting advocate profiles, practice areas, professional experience, and contact pathways.',
+      'A responsive portfolio website template for legal practitioners, presenting advocate profiles, practice areas, professional experience and contact pathways.',
     highlights: [
       'Structured sections for advocate profiles, practice areas, and professional experience.',
       'Clear, accessible contact pathways for prospective clients.',
       'Focus on Web Development and responsive UI/UX across screen sizes.',
     ],
     technologies: ['Web Development', 'Responsive UI/UX'],
-    visualType: 'advocate-plate',
-    accentHue: '#93c5fd',
+    visualType: 'advocate-browser',
+    screenshots: [
+      {
+        src: '/images/projects/advocate-portfolio/advocate-home.png',
+        alt: 'Advocate Portfolio Template main landing page in ivory, navy and gold',
+        label: 'Landing Page',
+        caption: 'Editorial chambers hero with ivory, deep navy, and gold visual hierarchy.',
+        width: 1917,
+        height: 1018,
+      },
+      {
+        src: '/images/projects/advocate-portfolio/advocate-experience.png',
+        alt: 'Advocate Portfolio Template experience, appointments and credentials section',
+        label: 'Experience & Credentials',
+        caption: 'Standing, appointments, bar enrolment, and certifications layout.',
+        width: 1907,
+        height: 970,
+      },
+      {
+        src: '/images/projects/advocate-portfolio/advocate-practice.png',
+        alt: 'Advocate Portfolio Template practice areas six-card grid',
+        label: 'Practice Areas',
+        caption: 'Numbered practice-area directory spanning litigation, writs, arbitration, and advisory.',
+        width: 1853,
+        height: 919,
+      },
+    ],
+    accentHue: '#c9a96e',
   },
 ];
 
